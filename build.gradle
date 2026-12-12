@@ -24,3 +24,13 @@ tasks.withType(Test) {
     systemProperty "file.encoding", "UTF-8"
 }
 
+jacocoTestReport {
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+test {
+    finalizedBy jacocoTestReport
+}
+
