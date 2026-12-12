@@ -28,13 +28,13 @@ public class AggregatorTest {
         assertThat(agr.getSum()).isEqualTo(val * 2);
     }
 
-     @Test
+    @Test
     void testReset() {
         Aggregator agg = new Aggregator();
-        agg.addValue(10.5);
-        assertEquals(10.5, agg.getSum(), 0.001);
-        
+        agg.addValue(10.5); 
+        assertEquals("Сумма должна быть 10.5", 10.5, agg.getSum(), 0.001); 
+    
         agg.reset();
-        assertEquals(0.0, agg.getSum(), 0.001);
+        assertEquals("Сумма должна сброситься до 0", 0.0, agg.getSum(), 0.001);
     }
 }
