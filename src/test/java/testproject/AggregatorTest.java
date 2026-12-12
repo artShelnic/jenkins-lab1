@@ -1,7 +1,8 @@
 package testproject;
 
 import org.junit.jupiter.api.Test;
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class AggregatorTest {
 
@@ -32,9 +33,9 @@ public class AggregatorTest {
     void testReset() {
         Aggregator agg = new Aggregator();
         agg.addValue(10.5); 
-        assertEquals("Сумма должна быть 10.5", 10.5, agg.getSum(), 0.001); 
+        assertEquals(10.5, agg.getSum(), 0.001); 
     
         agg.reset();
-        assertEquals("Сумма должна сброситься до 0", 0.0, agg.getSum(), 0.001);
+        assertEquals(0.0, agg.getSum(), 0.001);
     }
 }
